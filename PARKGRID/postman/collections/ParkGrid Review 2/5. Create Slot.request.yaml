@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/parking/slots"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: json
+  content: |-
+    {
+      "zoneId": {{zoneId}},
+      "label": "A-01"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('slot created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('slotId', body.id);
+    language: text/javascript
+order: 5000

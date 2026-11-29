@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bookings"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{userToken}}
+body:
+  type: json
+  content: |-
+    {
+      "slotId": {{slotId}},
+      "startsAt": "{{reservationStart}}",
+      "endsAt": "{{reservationEnd}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('reservation created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('bookingId', body.id);
+    language: text/javascript
+order: 8000

@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bookings/availability?slotId={{slotId}}&startsAt={{reservationStart}}&endsAt={{reservationEnd}}"
+method: GET
+headers:
+  - key: Authorization
+    value: "{{bearer_token_073y}}"
+    disabled: true
+queryParams:
+  - key: slotId
+    value: "{{slotId}}"
+    disabled: false
+    description: "3"
+  - key: startsAt
+    value: "{{reservationStart}}"
+    disabled: false
+    description: 2026-10-30T21:32:14.969Z
+  - key: endsAt
+    value: "{{reservationEnd}}"
+    disabled: false
+    description: 2026-10-31T01:30:14.969Z
+auth:
+  type: bearer
+  credentials:
+    token: "{{userToken}}"
+scripts:
+  - type: afterResponse
+    code: "const start = new Date(Date.now() + 5 * 60 * 1000);\r
+
+      const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1000);\r
+
+      \r
+
+      pm.collectionVariables.set(\"reservationStart\", start.toISOString());\r
+
+      pm.collectionVariables.set(\"reservationEnd\", end.toISOString());"
+    language: text/javascript
+order: 7000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/bookings/{{bookingId}}/check-in"
+method: POST
+headers:
+  Authorization: Bearer {{userToken}}
+examples: .resources/10. Check In.resources/examples
+order: 10000

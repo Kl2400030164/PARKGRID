@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/parking/zones"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: json
+  content: |-
+    {
+      "name": "Demos Zone {{demoSuffix}}",
+      "location": "Level 11",
+      "hourlyRateCents": 1200
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('zone created', () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      pm.collectionVariables.set('zoneId', body.id);
+    language: text/javascript
+order: 4000

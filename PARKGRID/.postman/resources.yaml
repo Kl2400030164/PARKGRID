@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: ba5d5dec-4073-4771-8a47-0be51bfe9ed8
+
+localResources:
+  collections: []
+
+cloudResources:
+  collections:
+    ../postman/collections/ParkGrid Review 2: 81b02acf-0880-42a1-bd70-0551b92fe44d

@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{userEmail}}",
+      "password": "{{userPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const token = pm.response.text().trim();
+
+      pm.test("Login successful", () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("JWT format is valid", () => {
+          pm.expect(token.split(".")).to.have.length(3);
+      });
+
+      pm.collectionVariables.set("userToken", token);
+
+      pm.test("User token saved", () => {
+          pm.expect(pm.collectionVariables.get("userToken")).to.eql(token);
+      });
+    language: text/javascript
+order: 2000

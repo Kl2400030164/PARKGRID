@@ -1,0 +1,55 @@
+$kind: collection
+description: Gateway workflows for auth, admin parking setup, reservation, checkout, billing and analytics.
+variables:
+  - key: baseUrl
+    value: http://localhost:8080
+    disabled: false
+  - key: userEmail
+    value: driver@example.com
+    disabled: false
+  - key: userPassword
+    value: Set-a-user-password
+    disabled: false
+  - key: adminEmail
+    value: admin@parkgrid.local
+    disabled: false
+  - key: adminPassword
+    value: Set-the-admin-password
+    disabled: false
+  - key: userToken
+    secret: true
+    disabled: false
+  - key: adminToken
+    value: ""
+    disabled: false
+  - key: zoneId
+    value: ""
+    disabled: false
+  - key: slotId
+    value: ""
+    disabled: false
+  - key: bookingId
+    value: ""
+    disabled: false
+  - key: reservationStart
+    value: ""
+    disabled: false
+  - key: reservationEnd
+    value: ""
+    disabled: false
+  - key: demoSuffix
+    value: ""
+    disabled: false
+  - key: bearer_token_073y
+    secret: true
+    disabled: false
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      if (!pm.collectionVariables.get('reservationStart')) {
+        const now = Date.now();
+        pm.collectionVariables.set('reservationStart', new Date(now + 120000).toISOString());
+        pm.collectionVariables.set('reservationEnd', new Date(now + 4 * 60 * 60 * 1000).toISOString());
+      }
+      if (!pm.collectionVariables.get('demoSuffix')) pm.collectionVariables.set('demoSuffix', String(Date.now()));
+    language: text/javascript
